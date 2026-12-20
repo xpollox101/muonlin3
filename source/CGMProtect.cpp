@@ -9,7 +9,7 @@
 #include "CGMJewelOfAction.h"
 #include "CGMPhysicsManager.h"
 #include "CGMRenderGroupMesh.h"
-#include "..\\..\\..\\Util\\CCRC32.h"
+#include "CCRC32.h"
 
 #include <tlhelp32.h>
 #include <intrin.h>
@@ -220,20 +220,63 @@ bool CGMProtect::ReadTextFile(char* name) // OK
 
 bool CGMProtect::ReadMainConnect(std::string filename, void* pEnvStruct, int Size)
 {
-	BYTE* Buffer = NULL;
-	bool success = false;
-
-	int MaxLine = PackFileDecrypt(filename, &Buffer, 1, Size, 0x5A18);
-
-	if (MaxLine != 0 && Buffer)
+	if (pEnvStruct == NULL || Size <= 0)
 	{
-		success = true;
-		memcpy(pEnvStruct, Buffer, Size);
+		return false;
 	}
 
-	SAFE_DELETE_ARRAY(Buffer);
+	FILE* file = NULL;
 
-	return success;
+	if (fopen_s(&file, filename.c_str(), "rb") != 0 || file == NULL)
+	{
+		return false;
+	}
+
+	if (fseek(file, 0, SEEK_END) != 0)
+	{
+		fclose(file);
+		return false;
+	}
+
+	long fileSize = ftell(file);
+
+	if (fileSize != Size && fileSize != (Size + sizeof(DWORD)))
+	{
+		fclose(file);
+		return false;
+	}
+
+	rewind(file);
+
+	BYTE* buffer = new BYTE[Size];
+
+	if (fread(buffer, Size, 1, file) != 1)
+	{
+		delete[] buffer;
+		fclose(file);
+		return false;
+	}
+
+	if (fileSize == (Size + sizeof(DWORD)))
+	{
+		DWORD checksum = 0;
+
+		if (fread(&checksum, sizeof(checksum), 1, file) != 1 ||
+			checksum != GenerateCheckSum2(buffer, Size, 0x5A18))
+		{
+			delete[] buffer;
+			fclose(file);
+			return false;
+		}
+	}
+
+	fclose(file);
+
+	BuxConvert(buffer, Size);
+	memcpy(pEnvStruct, buffer, Size);
+	delete[] buffer;
+
+	return true;
 }
 
 bool CGMProtect::LoadMainFileInfo(MAIN_FILE_INFO& mainInfo, std::string& filePath)

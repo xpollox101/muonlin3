@@ -198,7 +198,7 @@
     <ResourceCompile Include="resource.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\Util\CCRC32.Cpp" />
+    <ClCompile Include="CCRC32.cpp" />
     <ClCompile Include="..\dependencies\ImGui\backends\imgui_impl_opengl2.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -681,7 +681,7 @@
     <ClCompile Include="_GlobalFunctions.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\Util\CCRC32.H" />
+    <ClInclude Include="CCRC32.h" />
     <ClInclude Include="..\dependencies\ImGui\imconfig.h" />
     <ClInclude Include="..\dependencies\ImGui\imgui.h" />
     <ClInclude Include="..\dependencies\ImGui\imgui_internal.h" />
