@@ -9,7 +9,7 @@
 #include "CGMJewelOfAction.h"
 #include "CGMPhysicsManager.h"
 #include "CGMRenderGroupMesh.h"
-#include "..\\..\\..\\Util\\CCRC32.h"
+#include "CCRC32.h"
 
 #include <tlhelp32.h>
 #include <intrin.h>
