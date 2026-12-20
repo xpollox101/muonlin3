@@ -41,6 +41,8 @@ typedef struct
 	char ScreenShotPath[50];
 }MAIN_INFO_ENV;
 
+static_assert(sizeof(MAIN_INFO_ENV) == 174, "MAIN_INFO_ENV must match the Encoder layout");
+
 typedef struct 
 {
 	DWORD m_MaxInstance;
